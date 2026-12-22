@@ -44,6 +44,9 @@ trilith secrets set API_TOKEN --app notes
 trilith deploy --app notes --ref main
 ```
 
+On a cluster of one server, add `--availability single` to `trilith db create`:
+the default is highly available and needs three servers.
+
 The project `web` must exist. Make it once with
 `trilith projects create --slug web --name Web`. A database takes a few minutes
 to become ready: `trilith db attach` fails until then, so repeat it.
