@@ -1,0 +1,8 @@
+{
+  // Read by Trilith and by `wrangler deploy --dry-run`. Keep the compatibility
+  // date and flags unless you have tested a change.
+  "name": "notes-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"]
+}

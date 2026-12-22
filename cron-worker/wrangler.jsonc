@@ -1,0 +1,8 @@
+{
+  // Read by Trilith and by `wrangler deploy --dry-run`. The cron pattern is
+  // the schedule: every five minutes, in UTC.
+  "name": "cron-check",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "triggers": { "crons": ["*/5 * * * *"] }
+}

@@ -1,0 +1,11 @@
+{
+  // Read by Trilith. Trilith serves the files of dist/ and sends every address
+  // that is not a file to index.html, so the app shows its own 404 page.
+  "name": "static-spa",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "dist",
+    "not_found_handling": "single-page-application",
+    "html_handling": "none"
+  }
+}
