@@ -1,0 +1,22 @@
+# Trilith settings file: plan it with `trilith config plan`.
+# Apply it with: trilith config apply --file container-php/trilith.toml --project web
+
+[apps.php-visits]
+repository = "https://github.com/trilith-dev/examples"
+runtime = "container"
+context = "container-php"
+dockerfile = "container-php/Dockerfile"
+healthCheckPath = "/healthz"
+database = { name = "visits-db" }
+release = ["php", "/app/jobs/migrate.php"]
+
+[[apps.php-visits.workers]]
+name = "tally"
+command = ["php", "/app/jobs/worker.php"]
+
+[[apps.php-visits.schedules]]
+name = "prune"
+cron = "0 3 * * *"
+command = ["php", "/app/jobs/prune.php"]
+
+[databases.visits-db]

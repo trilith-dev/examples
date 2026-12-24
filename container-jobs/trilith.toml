@@ -1,0 +1,17 @@
+# Trilith settings file: plan it with `trilith config plan`.
+# Apply it with: trilith config apply --file container-jobs/trilith.toml --project web
+
+[apps.jobs]
+repository = "https://github.com/trilith-dev/examples"
+runtime = "container"
+context = "container-jobs"
+dockerfile = "container-jobs/Dockerfile"
+healthCheckPath = "/healthz"
+secrets = ["API_TOKEN"]
+keyValueStores = [{ name = "jobs" }]
+
+[[apps.jobs.workers]]
+name = "queue"
+command = ["python", "/app/worker.py"]
+
+[keyValueStores.jobs]

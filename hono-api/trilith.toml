@@ -1,0 +1,11 @@
+# Trilith settings file: plan it with `trilith config plan`.
+# Put the address of your own repository here.
+
+[apps.notes]
+repository = "https://git.example/you/notes.git"
+healthCheckPath = "/healthz"
+secrets = ["API_TOKEN"]
+database = { name = "notes-db" }
+
+# On a cluster of one server, add: availability = "single"
+[databases.notes-db]

@@ -1,0 +1,8 @@
+{
+  // Read by Trilith and by `wrangler deploy`. Trilith ignores the id: the store
+  // comes from the attachment with the binding's name.
+  "name": "kv-cache",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "kv_namespaces": [{ "binding": "CACHE", "id": "replace-me-for-cloudflare" }]
+}

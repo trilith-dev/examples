@@ -1,0 +1,9 @@
+# Trilith settings file: plan it with `trilith config plan`.
+# Put the address of your own repository here.
+
+[apps.site]
+repository = "https://git.example/you/static-spa.git"
+runtime = "static"
+
+[apps.site.build]
+buildCommand = "npm run build"

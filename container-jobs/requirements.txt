@@ -1,0 +1,5 @@
+# Copyright The Trilith Authors
+# SPDX-License-Identifier: MIT-0
+
+# Pinned. Change a version on purpose, then build and test again.
+redis==8.2.1

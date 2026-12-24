@@ -1,0 +1,7 @@
+# Copyright The Trilith Authors
+# SPDX-License-Identifier: MIT-0
+
+# Pinned. Change a version on purpose, then build and test again.
+fastapi==0.168.4
+uvicorn==0.58.0
+psycopg[binary]==3.3.10

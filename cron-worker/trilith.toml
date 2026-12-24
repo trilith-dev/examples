@@ -1,0 +1,6 @@
+# Trilith settings file: plan it with `trilith config plan`.
+# Put the address of your own repository here.
+
+[apps.check]
+repository = "https://git.example/you/cron-check.git"
+secrets = ["CHECK_URL"]

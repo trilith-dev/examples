@@ -1,0 +1,12 @@
+# Trilith settings file: plan it with `trilith config plan`.
+# Apply it with: trilith config apply --file container-dotnet/trilith.toml --project web
+
+[apps.dotnet-visits]
+repository = "https://github.com/trilith-dev/examples"
+runtime = "container"
+context = "container-dotnet"
+dockerfile = "container-dotnet/Dockerfile"
+healthCheckPath = "/healthz"
+database = { name = "visits-db" }
+
+[databases.visits-db]

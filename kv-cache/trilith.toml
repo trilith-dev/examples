@@ -1,0 +1,9 @@
+# Trilith settings file: plan it with `trilith config plan`.
+# Put the address of your own repository here.
+
+[apps.kv-cache]
+repository = "https://git.example/you/kv-cache.git"
+keyValueStores = [{ name = "cache", binding = "CACHE" }]
+
+[keyValueStores.cache]
+kind = "cache"
