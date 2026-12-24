@@ -31,6 +31,10 @@ function database(): PDO
     return new PDO($dsn, rawurldecode($url['user'] ?? ''), rawurldecode($url['pass'] ?? ''), [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_TIMEOUT => 5,
+        // Apps reach the database through a pooler, where a statement that PHP
+        // names and later removes by that name is not found. Without names, the
+        // values still travel apart from the SQL.
+        PDO::PGSQL_ATTR_DISABLE_PREPARES => true,
     ]);
 }
 

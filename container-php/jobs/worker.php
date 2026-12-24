@@ -39,8 +39,8 @@ function takeBatch(PDO $pdo): int
         return count($rows);
     } catch (Throwable $e) {
         $pdo->rollBack();
-        // The class only: the message may name the host.
-        error_log('batch failed: ' . $e::class);
+        // The class and the code only: the message may name the host.
+        error_log('batch failed: ' . $e::class . ' ' . $e->getCode());
         sleep(5);
         return 0;
     }
