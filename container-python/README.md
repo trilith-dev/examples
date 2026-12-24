@@ -24,12 +24,12 @@ Needs Docker. The image is for `linux/amd64`.
 ```
 docker build --platform linux/amd64 -t registry.example/you/python-visits:1 .
 docker network create visits
-docker run -d --name visits-db --network visits \
+docker run -d --name python-visits-db --network visits \
   -e POSTGRES_USER=visits -e POSTGRES_DB=visits -e POSTGRES_PASSWORD=local-only \
   postgres:17-alpine
 docker run --rm --network visits -p 8080:8080 \
   --read-only --cap-drop ALL --tmpfs /tmp \
-  -e DATABASE_URL=postgres://visits:local-only@visits-db:5432/visits \
+  -e DATABASE_URL=postgres://visits:local-only@python-visits-db:5432/visits \
   registry.example/you/python-visits:1
 curl http://localhost:8080/healthz
 ```
@@ -49,15 +49,15 @@ trilith apps create --project web --slug python-visits --runtime container \
   --repository https://github.com/trilith-dev/examples \
   --context container-python --dockerfile container-python/Dockerfile \
   --health-check /healthz
-trilith db create --project web --slug visits-db
-trilith db attach visits-db --app python-visits
+trilith db create --project web --slug python-visits-db
+trilith db attach python-visits-db --app python-visits
 trilith deploy --app python-visits
 ```
 
 The database is attached before the deploy, so the deploy gives the app its
 `DATABASE_URL`. `db attach` fails until the database is ready, which takes a few
-minutes; repeat it then. Use a database of its own: the table is named `visits`,
-as in the other examples.
+minutes; repeat it then. Give each example a database of its own: Trilith does
+not let two apps share one unless a person confirms it.
 
 To ship a new version, push a commit to the branch (`main` by default) and deploy
 again. Trilith builds the commit it deploys:
@@ -81,8 +81,8 @@ docker push registry.example/you/python-visits:1
 trilith projects create --slug web --name Web
 trilith apps create --project web --slug python-visits --runtime container \
   --image registry.example/you/python-visits:1 --health-check /healthz
-trilith db create --project web --slug visits-db
-trilith db attach visits-db --app python-visits
+trilith db create --project web --slug python-visits-db
+trilith db attach python-visits-db --app python-visits
 trilith deploy --app python-visits
 ```
 

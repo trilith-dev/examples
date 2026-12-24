@@ -7,6 +7,6 @@ runtime = "container"
 context = "container-dotnet"
 dockerfile = "container-dotnet/Dockerfile"
 healthCheckPath = "/healthz"
-database = { name = "visits-db" }
+database = { name = "dotnet-visits-db" }
 
-[databases.visits-db]
+[databases.dotnet-visits-db]

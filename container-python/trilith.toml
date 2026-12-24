@@ -7,6 +7,6 @@ runtime = "container"
 context = "container-python"
 dockerfile = "container-python/Dockerfile"
 healthCheckPath = "/healthz"
-database = { name = "visits-db" }
+database = { name = "python-visits-db" }
 
-[databases.visits-db]
+[databases.python-visits-db]

@@ -7,7 +7,7 @@ runtime = "container"
 context = "container-php"
 dockerfile = "container-php/Dockerfile"
 healthCheckPath = "/healthz"
-database = { name = "visits-db" }
+database = { name = "php-visits-db" }
 release = ["php", "/app/jobs/migrate.php"]
 
 [[apps.php-visits.workers]]
@@ -19,4 +19,4 @@ name = "prune"
 cron = "0 3 * * *"
 command = ["php", "/app/jobs/prune.php"]
 
-[databases.visits-db]
+[databases.php-visits-db]
